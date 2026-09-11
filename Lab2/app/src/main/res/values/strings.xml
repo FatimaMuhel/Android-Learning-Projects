@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Lab2</string>
+    <string name="start_game">Start Game</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="play_again">Play again?</string>
+    <string name="go_to_postgame">Go to PostGame</string>
+</resources>
