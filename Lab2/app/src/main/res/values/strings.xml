@@ -5,4 +5,5 @@
     <string name="no">No</string>
     <string name="play_again">Play again?</string>
     <string name="go_to_postgame">Go to PostGame</string>
+    <string name="temp">temp</string>
 </resources>

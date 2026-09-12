@@ -7,15 +7,101 @@
     android:layout_height="match_parent"
     tools:context=".Game">
 
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Input field"
+        android:textSize="34sp"
+        android:gravity="center"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="4">
+
+            <TextView
+                android:id="@+id/guess1"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="34sp"/>
+            <TextView
+                android:id="@+id/guess2"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="A"
+                android:textSize="34sp"/>
+            <TextView
+                android:id="@+id/guess3"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="B"
+                android:textSize="34sp"/>
+            <TextView
+                android:id="@+id/guess4"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="C"
+                android:textSize="34sp"/>
+            <TextView
+                android:id="@+id/guess5"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="D"
+                android:textSize="34sp"/>
+            <TextView
+                android:id="@+id/guess6"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="E"
+                android:textSize="34sp"/>
+            <TextView
+                android:id="@+id/guess7"
+                android:layout_columnWeight="1"
+                android:gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="F"
+                android:textSize="34sp"/>
+
+        </GridLayout>
+
+
+    </LinearLayout>
+
+
     <Button
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:id="@+id/post"
-        android:text="@string/go_to_postgame"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:text="@string/go_to_postgame" />
+
+</LinearLayout>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
