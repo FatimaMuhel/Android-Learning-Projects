@@ -6,4 +6,5 @@
     <string name="play_again">Play again?</string>
     <string name="go_to_postgame">Go to PostGame</string>
     <string name="temp">temp</string>
+    <string name="submit">Submit</string>
 </resources>

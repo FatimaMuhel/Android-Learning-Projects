@@ -13,13 +13,29 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center">
+    <GridLayout
+        android:id="@+id/wordSlots"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        >
+        <!-- Set column count in Game.class -->
+
+    </GridLayout>
 
     <EditText
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Input field"
+        android:id="@+id/input"
         android:textSize="34sp"
+        android:inputType="text"
         android:gravity="center"/>
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/submit"
+        android:text="@string/submit"
+        android:textSize="26sp"/>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -93,13 +109,6 @@
 
 
     </LinearLayout>
-
-
-    <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:id="@+id/post"
-        android:text="@string/go_to_postgame" />
 
 </LinearLayout>
 
