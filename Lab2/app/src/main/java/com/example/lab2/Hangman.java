@@ -1,22 +1,31 @@
 package com.example.lab2;
 
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 public class Hangman {
-    private final Game game;
 
+    //public String empty = "";
+    //----Context for Toast etc-----
+    private final Game game;
     public Hangman(Game game){
         this.game = game;
     }
+
     //-------------Generate words for hangman-----------
+    public ArrayList<String> wrongLetters = new ArrayList<String>();
+
     public String[] wordList = {
             "PIZZA",
             "HAMBURGER",
             "PASTA",
             "MEATBALLS",
             "SUSHI"};
+
     Random random = new Random();
     public String rand = wordList[random.nextInt(wordList.length)];
 
@@ -25,26 +34,46 @@ public class Hangman {
     //----------- Place letter in the right spot------------
     public void PlaceLetter(String textValue){
         String letter = textValue.toUpperCase();
-        for(int i = 0; i < rand.length(); i++){
-            if (letter.equals(String.valueOf(rand.charAt(i))) ) {
-                TextView guess = game.findViewById(i);
+
+        for(int i = 0; i < rand.length(); i++) {
+            if (letter.equals(String.valueOf(rand.charAt(i)))) {
+                TextView guess = game.findViewById(100 + i);
                 guess.setText(letter);
             }
         }
+        if(!wrongLetters.contains(letter) && wrongLetters.size() < 7){
+            wrongLetters.add(letter);
+            int index = wrongLetters.size() - 1;
+            TextView fail = game.findViewById(200 + index);
+            fail.setText(letter);
+        }
     }
 
-
-        /*
-        * for(int i = 0; i < rand.length(); i++{
-        *   if(String.valueOf(input.toUpperCase()) == String.valueOf(randArray[i]){
-        *
-        *   }
-        * }
-        *
-        *
-        *
-        * */
-
-
     //--------------- Check input value-----------------
+    public boolean CheckInput(String textValue, EditText inputValue){
+        String input = textValue.toUpperCase();
+        String message;
+        if(input.length() > 1){
+            message = "Submit one letter at a time";
+            Toast.makeText(game, message,Toast.LENGTH_SHORT).show();
+            inputValue.setText("");
+            return false;
+        }
+        else if(input.isEmpty()){
+            message = "You have to submit a letter";
+            Toast.makeText(game,message,Toast.LENGTH_SHORT).show();
+            inputValue.setText("");
+            return false;
+        }
+        else if(!Character.isLetter(input.charAt(0))){
+            message = "Only letters allowed";
+            Toast.makeText(game,message, Toast.LENGTH_SHORT).show();
+            inputValue.setText("");
+            return false;
+        }
+        else {
+            inputValue.setText("");
+            return true;
+        }
+    }
 }

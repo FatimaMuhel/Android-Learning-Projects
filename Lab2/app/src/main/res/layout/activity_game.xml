@@ -44,67 +44,11 @@
         android:gravity="center">
 
         <GridLayout
+            android:id="@+id/wrongAnswerSlots"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:columnCount="4">
+            android:layout_height="wrap_content">
 
-            <TextView
-                android:id="@+id/guess1"
-                android:layout_columnWeight="1"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:textSize="34sp"/>
-            <TextView
-                android:id="@+id/guess2"
-                android:layout_columnWeight="1"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="A"
-                android:textSize="34sp"/>
-            <TextView
-                android:id="@+id/guess3"
-                android:layout_columnWeight="1"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="B"
-                android:textSize="34sp"/>
-            <TextView
-                android:id="@+id/guess4"
-                android:layout_columnWeight="1"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="C"
-                android:textSize="34sp"/>
-            <TextView
-                android:id="@+id/guess5"
-                android:layout_columnWeight="1"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="D"
-                android:textSize="34sp"/>
-            <TextView
-                android:id="@+id/guess6"
-                android:layout_columnWeight="1"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="E"
-                android:textSize="34sp"/>
-            <TextView
-                android:id="@+id/guess7"
-                android:layout_columnWeight="1"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="F"
-                android:textSize="34sp"/>
-
+            <!-- Slots for wrong answer in  -->
         </GridLayout>
 
 

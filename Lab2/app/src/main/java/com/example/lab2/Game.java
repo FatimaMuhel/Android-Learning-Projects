@@ -17,6 +17,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class Game extends AppCompatActivity {
     Hangman hangman = new Hangman(this);
+    GenerateSlots generateSlots = new GenerateSlots(this,hangman);
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,24 +33,11 @@ public class Game extends AppCompatActivity {
 
         GridLayout wordSlots = findViewById(R.id.wordSlots);
         wordSlots.setColumnCount(hangman.rand.length());
+        generateSlots.GenerateGuessSlots(wordSlots);
 
-        for(int i = 0; i < hangman.rand.length(); i++){
-            TextView guess = new TextView(this);
-            guess.setId(i);
-            guess.setText("-");
-            guess.setTextSize(34);
-            guess.setGravity(Gravity.CENTER);
-
-            // Source - https://stackoverflow.com/a/44821607
-            // Posted by Kaushal28
-            // Retrieved 2026-09-14, License - CC BY-SA 3.0
-            GridLayout.LayoutParams params = new GridLayout.LayoutParams(
-                    GridLayout.spec(GridLayout.UNDEFINED, 1f),
-                    GridLayout.spec(GridLayout.UNDEFINED, 1f));
-
-
-            wordSlots.addView(guess, params);
-        }
+        GridLayout wrongAnswer = findViewById(R.id.wrongAnswerSlots);
+        wrongAnswer.setColumnCount(7);
+        generateSlots.GenerateWrongSlots(wrongAnswer);
 
         Button submit = findViewById(R.id.submit);
 
@@ -57,7 +46,10 @@ public class Game extends AppCompatActivity {
             public void onClick(View v) {
                 EditText input = findViewById(R.id.input);
                 String textValue = input.getText().toString();
-                hangman.PlaceLetter(textValue);
+
+                if(hangman.CheckInput(textValue, input)){
+                    hangman.PlaceLetter(textValue);
+                }
             }
         });
     }
