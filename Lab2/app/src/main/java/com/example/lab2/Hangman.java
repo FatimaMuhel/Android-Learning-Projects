@@ -9,7 +9,6 @@ import java.util.Random;
 
 public class Hangman {
 
-    //public String empty = "";
     //----Context for Toast etc-----
     private final Game game;
     public Hangman(Game game){
@@ -29,19 +28,33 @@ public class Hangman {
     Random random = new Random();
     public String rand = wordList[random.nextInt(wordList.length)];
 
-    //public String[] randArray = rand.split("");
+    //--------- Check Game Status -------------
+    public String CheckGameStatus(){
+        for(int i = 0; i < rand.length(); i++) {
+            TextView guess = game.findViewById(100 + i);
+            if (guess.getText().toString().equals("?")) {
+                return wrongLetters.size() == 7
+                        ? "You get nothing, you lose!"
+                        : null;
+            }
+        }
+        return "Winner winner, Chicken Dinner!";
+    }
 
     //----------- Place letter in the right spot------------
     public void PlaceLetter(String textValue){
         String letter = textValue.toUpperCase();
+        boolean correct = false;
 
         for(int i = 0; i < rand.length(); i++) {
             if (letter.equals(String.valueOf(rand.charAt(i)))) {
                 TextView guess = game.findViewById(100 + i);
                 guess.setText(letter);
+                correct = true;
             }
         }
-        if(!wrongLetters.contains(letter) && wrongLetters.size() < 7){
+
+        if(!correct && !wrongLetters.contains(letter) && wrongLetters.size() < 7){
             wrongLetters.add(letter);
             int index = wrongLetters.size() - 1;
             TextView fail = game.findViewById(200 + index);

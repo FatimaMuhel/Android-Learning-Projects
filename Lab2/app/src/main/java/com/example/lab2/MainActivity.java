@@ -30,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Intent startGame = new Intent(MainActivity.this,Game.class);
                 startActivity(startGame);
+                finish();
             }
         });
 

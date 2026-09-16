@@ -2,12 +2,10 @@ package com.example.lab2;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.GridLayout;
-import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -35,6 +33,7 @@ public class Game extends AppCompatActivity {
         wordSlots.setColumnCount(hangman.rand.length());
         generateSlots.GenerateGuessSlots(wordSlots);
 
+
         GridLayout wrongAnswer = findViewById(R.id.wrongAnswerSlots);
         wrongAnswer.setColumnCount(7);
         generateSlots.GenerateWrongSlots(wrongAnswer);
@@ -47,8 +46,16 @@ public class Game extends AppCompatActivity {
                 EditText input = findViewById(R.id.input);
                 String textValue = input.getText().toString();
 
-                if(hangman.CheckInput(textValue, input)){
+                if(hangman.CheckInput(textValue, input)) {
                     hangman.PlaceLetter(textValue);
+
+                    String resultMessage = hangman.CheckGameStatus();
+                    if(resultMessage != null){
+                        Intent Results = new Intent(Game.this,PostGame.class);
+                        Results.putExtra("result_message", resultMessage);
+                        startActivity(Results);
+                        finish();
+                    }
                 }
             }
         });
