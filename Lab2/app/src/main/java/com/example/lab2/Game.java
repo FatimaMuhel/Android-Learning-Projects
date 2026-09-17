@@ -1,11 +1,14 @@
 package com.example.lab2;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.GridLayout;
+import android.widget.LinearLayout;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,7 +31,6 @@ public class Game extends AppCompatActivity {
             return insets;
         });
 
-
         GridLayout wordSlots = findViewById(R.id.wordSlots);
         wordSlots.setColumnCount(hangman.rand.length());
         generateSlots.GenerateGuessSlots(wordSlots);
@@ -43,6 +45,18 @@ public class Game extends AppCompatActivity {
         submit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
+            //For: Hide keyboard after submit to make potential failed guesses visible
+            //---------------------------------------------------------------
+                // Source - https://stackoverflow.com/q/13593069
+                // Posted by Martin Shinks, modified by community. See post 'Timeline' for change history
+                // Retrieved 2026-09-17, License - CC BY-SA 4.0
+
+                LinearLayout layout = findViewById(R.id.linear);
+                InputMethodManager imm = (InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
+                imm.hideSoftInputFromWindow(layout.getWindowToken(), 0);
+            //---------------------------------------------------------------
+
                 EditText input = findViewById(R.id.input);
                 String textValue = input.getText().toString();
 

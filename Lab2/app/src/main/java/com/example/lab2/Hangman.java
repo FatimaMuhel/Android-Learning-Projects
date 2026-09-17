@@ -1,6 +1,7 @@
 package com.example.lab2;
 
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -8,6 +9,12 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class Hangman {
+
+    /*
+    * Fix keyboard position - Make Submit button visible on active:keyboard
+    * Add graphics - ask about what exactly that means
+    * */
+
 
     //----Context for Toast etc-----
     private final Game game;
@@ -23,7 +30,12 @@ public class Hangman {
             "HAMBURGER",
             "PASTA",
             "MEATBALLS",
-            "SUSHI"};
+            "SUSHI",
+            "CHEESE",
+            "MUSHROOM",
+            "ONION",
+            "CAKE",
+            "BREAD"};
 
     Random random = new Random();
     public String rand = wordList[random.nextInt(wordList.length)];
@@ -45,10 +57,12 @@ public class Hangman {
     public void PlaceLetter(String textValue){
         String letter = textValue.toUpperCase();
         boolean correct = false;
+        ImageView img = game.findViewById(R.id.reaction);
 
         for(int i = 0; i < rand.length(); i++) {
             if (letter.equals(String.valueOf(rand.charAt(i)))) {
                 TextView guess = game.findViewById(100 + i);
+                img.setImageResource(R.drawable.thumbs_up);
                 guess.setText(letter);
                 correct = true;
             }
@@ -57,6 +71,7 @@ public class Hangman {
         if(!correct && !wrongLetters.contains(letter) && wrongLetters.size() < 7){
             wrongLetters.add(letter);
             int index = wrongLetters.size() - 1;
+            img.setImageResource(R.drawable.thumbs_down);
             TextView fail = game.findViewById(200 + index);
             fail.setText(letter);
         }
