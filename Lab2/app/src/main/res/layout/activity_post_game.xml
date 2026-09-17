@@ -11,25 +11,19 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:gravity="center">
+        android:gravity="center"
+        android:background="@drawable/hanged_kermit">
 
         <TextView
             android:id="@+id/result"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="46sp"
-            android:layout_marginBottom="40dp"/>
-
-        <ImageView
-            android:id="@+id/hangedMan"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            tools:src="@drawable/ic_launcher_background"/>
+            android:textSize="44sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="46sp"
+            android:textSize="36sp"
             android:text="@string/play_again"
             android:layout_marginBottom="40dp"/>
 
@@ -46,8 +40,6 @@
             android:layout_height="wrap_content"
             android:id="@+id/no"
             android:text="@string/no"/>
-
-
 
     </LinearLayout>
 

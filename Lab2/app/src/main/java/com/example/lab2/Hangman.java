@@ -10,12 +10,6 @@ import java.util.Random;
 
 public class Hangman {
 
-    /*
-    * Fix keyboard position - Make Submit button visible on active:keyboard
-    * Add graphics - ask about what exactly that means
-    * */
-
-
     //----Context for Toast etc-----
     private final Game game;
     public Hangman(Game game){

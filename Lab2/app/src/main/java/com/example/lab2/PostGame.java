@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -26,8 +25,6 @@ public class PostGame extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        ImageView hangedMan = findViewById(R.id.hangedMan);
-        hangedMan.setImageResource(R.drawable.hanged_kermit);
 
         TextView result = findViewById(R.id.result);
         String resultMessage = getIntent().getStringExtra("result_message");

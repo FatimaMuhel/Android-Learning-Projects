@@ -25,10 +25,9 @@
     <GridLayout
         android:id="@+id/wordSlots"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        >
-        <!-- Set column count in Game.class -->
+        android:layout_height="wrap_content">
 
+        <!-- Textview slots generated in GenerateSlots.java -->
     </GridLayout>
 
     <LinearLayout
@@ -65,7 +64,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!-- Slots for wrong answer in  -->
+            <!-- Textview slots generated in GenerateSlots.java  -->
         </GridLayout>
 
 
