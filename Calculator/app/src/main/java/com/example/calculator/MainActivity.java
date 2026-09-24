@@ -96,14 +96,13 @@ public class MainActivity extends AppCompatActivity {
                     if (v.getId() == R.id.btn_Clear){
                         firstNumber = null;
                         secondNumber = null;
-                        //Operand = null;
                         input.setText("");
                         sum.setText("");
                     }
 
                     if (v.getId() == R.id.btn_Result) {
-                        secondNumber = Integer.parseInt(input.getText().toString());
                         try {
+                            secondNumber = Integer.parseInt(input.getText().toString());
                             switch (currentOperation) {
                                 case Add:
                                     result = Math.addExact(firstNumber, secondNumber);
@@ -164,9 +163,25 @@ public class MainActivity extends AppCompatActivity {
                                             Toast.LENGTH_SHORT).show();
                                     break;
                             }
-                        }catch (ArithmeticException e){
+                        }
+                        catch (ArithmeticException e){
                             sum.setText("Overflow");
-                            Toast.makeText(MainActivity.this,e.toString(),Toast.LENGTH_LONG).show();
+
+                            Toast.makeText(MainActivity.this,
+                                    e.toString(),
+                                    Toast.LENGTH_LONG).show();
+
+                            currentOperation = MathOperator.Null;
+                            input.setText("");
+                            firstNumber = null;
+                            secondNumber = null;
+                        }catch(NumberFormatException e){
+                            sum.setText("Overflow");
+
+                            Toast.makeText(MainActivity.this,
+                                    e.toString(),
+                                    Toast.LENGTH_SHORT).show();
+
                             currentOperation = MathOperator.Null;
                             input.setText("");
                             firstNumber = null;
@@ -233,10 +248,24 @@ public class MainActivity extends AppCompatActivity {
                         }
                     }catch (NumberFormatException e){
                         sum.setText("Too many digits to handle");
+
                         Toast.makeText(
                                 MainActivity.this,
                                 e.toString(),
                                 Toast.LENGTH_LONG).show();
+
+                        currentOperation = MathOperator.Null;
+                        input.setText("");
+                        firstNumber = null;
+                        secondNumber = null;
+                    }catch (ArithmeticException e) {
+                        sum.setText("Overflow");
+
+                        Toast.makeText(MainActivity.this,
+                                e.toString(),
+                                Toast.LENGTH_LONG).show();
+
+                        currentOperation = MathOperator.Null;
                         input.setText("");
                         firstNumber = null;
                         secondNumber = null;
