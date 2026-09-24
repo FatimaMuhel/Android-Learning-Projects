@@ -60,6 +60,7 @@ public class FetchData {
             }else {
 
                 //------------Boilerplate for XML-------------
+                //https://www.geeksforgeeks.org/java/java-xml-parsers-1/
                 InputStream stream = url.openStream();
                 DocumentBuilderFactory factory =
                         DocumentBuilderFactory.newInstance();
@@ -106,6 +107,7 @@ public class FetchData {
             }else{
 
                 //------------Boilerplate for XML-------------
+                //https://www.geeksforgeeks.org/java/java-xml-parsers-1/
                 InputStream stream = url.openStream();
                 DocumentBuilderFactory factory =
                         DocumentBuilderFactory.newInstance();
