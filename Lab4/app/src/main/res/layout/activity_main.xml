@@ -30,6 +30,7 @@
             android:orientation="vertical">
 
             <GridLayout
+                android:id="@+id/mainGrid"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
                 <!-- Generate cells with java -->
