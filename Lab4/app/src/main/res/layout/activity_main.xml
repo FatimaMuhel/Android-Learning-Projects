@@ -8,42 +8,34 @@
     tools:context=".MainActivity">
 
     <LinearLayout
+        android:id="@+id/test"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/FixStupidBtn">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/shop"
             android:gravity="center"
-            android:textSize="32sp"
-            android:padding="10dp"/>
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+            android:padding="10dp"
+            android:text="Shop Categories"
+            android:textSize="32sp" />
 
         <LinearLayout
+            android:id="@+id/linear_categories"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:orientation="vertical">
-
-            <GridLayout
-                android:id="@+id/mainGrid"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
-                <!-- Generate cells with java -->
-            </GridLayout>
-
+            <!-- Cells here -->
         </LinearLayout>
-
-    </ScrollView>
-
 
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/FixStupidBtn"
         style="?android:attr/buttonBarStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -51,25 +43,13 @@
         app:layout_constraintBottom_toBottomOf="parent">
 
         <Button
-            android:id="@+id/goToCategoriesFromMain"
-            style="?android:attr/buttonBarButtonStyle"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:layout_margin="5dp"
-            android:gravity="center"
-            android:text="@string/categories"
-            android:textSize="20sp"/>
-
-        <Button
             android:id="@+id/goToCartFromMain"
             style="?android:attr/buttonBarButtonStyle"
             android:layout_width="0dp"
-            android:layout_weight="1"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_margin="5dp"
-            android:gravity="center"
-            android:text="@string/cart"
+            android:text="Cart"
             android:textSize="20sp"/>
     </LinearLayout>
 

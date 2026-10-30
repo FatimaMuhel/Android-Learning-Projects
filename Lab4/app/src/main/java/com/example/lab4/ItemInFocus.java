@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -25,24 +26,47 @@ public class ItemInFocus extends AppCompatActivity {
             return insets;
         });
 
-        Button goBack = findViewById(R.id.goBackFromFocus);
-        Button checkout = findViewById(R.id.goToCheckoutFromFocus);
+        Product current = (Product) getIntent().getSerializableExtra("CURRENT_PRODUCT");
+        CartLogic logic = new CartLogic(this);
 
-        goBack.setOnClickListener(new View.OnClickListener() {
+        Button goBack = findViewById(R.id.goBackFromFocus);
+        Button cart = findViewById(R.id.cartFromFocus);
+        Button buy = findViewById(R.id.buy);
+        TextView Title = findViewById(R.id.itemInFocusTitle);
+        TextView Price = findViewById(R.id.priceTag);
+        TextView Category = findViewById(R.id.category);
+        TextView Company = findViewById(R.id.company);
+        TextView Description = findViewById(R.id.description);
+
+        Title.setText(current.product);
+        Price.setText("$" + String.valueOf(current.price));
+        Category.setText("Category: " + current.category);
+        Company.setText("Company: " + current.company);
+        Description.setText("Description: " + current.description);
+
+        buy.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent goBack = new Intent(ItemInFocus.this, MainActivity.class);
-                startActivity(goBack);
-                finish();
+                try{
+                    logic.addToCart(current);
+                    Toast.makeText(ItemInFocus.this,
+                            "Added to cart",
+                            Toast.LENGTH_SHORT).show();
+                } catch (Exception e) {
+                    Toast.makeText(ItemInFocus.this,
+                            "Could not add to cart",
+                            Toast.LENGTH_LONG).show();
+                }
             }
         });
 
-        checkout.setOnClickListener(new View.OnClickListener() {
+        goBack.setOnClickListener(v -> finish());
+
+        cart.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(ItemInFocus.this,
-                        "Now you're broke",
-                        Toast.LENGTH_LONG).show();
+                Intent goToCart = new Intent(ItemInFocus.this, Cart.class);
+                startActivity(goToCart);
             }
         });
     }
