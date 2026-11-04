@@ -18,6 +18,7 @@ import java.util.function.Consumer;
 
 public class FetchProducts {
     public String categoryParam;
+    public String categoryFilter = categoryParam == null ? "" : "&category=" + categoryParam;
     public int page = 1;
     private final Activity activity;
     public FetchProducts(Activity activity) {
@@ -42,7 +43,7 @@ public class FetchProducts {
 
         String Key = "h2s269nsMn012NASi2537bsA9dBSa2";
         String API_GetProducts =
-                String.format("https://informatik-webbkurser.hotell.kau.se/WebAPI/v1/products?category=%s&limit=10&page=%d&apikey=%s",categoryParam,page,Key);
+                String.format("https://informatik-webbkurser.hotell.kau.se/WebAPI/v1/products?%s&limit=10&page=%d&apikey=%s",categoryFilter,page,Key);
 
         try{
             URL url = new URL(API_GetProducts);

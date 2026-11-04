@@ -28,6 +28,7 @@ public class MainActivity extends AppCompatActivity {
 
         FetchCategories data = new FetchCategories(this);
         Button cart = findViewById(R.id.goToCartFromMain);
+        Button unsorted = findViewById(R.id.gotoUnsortedFromMain);
         LinearLayout layout = findViewById(R.id.linear_categories);
 
         try{
@@ -70,5 +71,14 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(goToCart);
             }
         });
+
+        unsorted.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent goToUnsorted = new Intent(MainActivity.this, UnsortedProducts.class);
+                startActivity(goToUnsorted);
+            }
+        });
+
     }
 }
