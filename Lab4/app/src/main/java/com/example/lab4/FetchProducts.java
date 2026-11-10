@@ -18,7 +18,6 @@ import java.util.function.Consumer;
 
 public class FetchProducts {
     public String categoryParam;
-    public String categoryFilter = categoryParam == null ? "" : "&category=" + categoryParam;
     public int page = 1;
     private final Activity activity;
     public FetchProducts(Activity activity) {
@@ -33,14 +32,14 @@ public class FetchProducts {
     public void asyncTask(Consumer<List<Product>> onSuccess){
         executor.execute(() -> {
             ProductList.clear();
-            getCategorisedProduct();
+            getProducts();
             activity.runOnUiThread(() -> onSuccess.accept(new ArrayList<>(ProductList)));
 
         });
     }
 
-    public void getCategorisedProduct() {
-
+    public void getProducts() {
+        String categoryFilter = categoryParam == null ? "" : "&category=" + categoryParam;
         String Key = "h2s269nsMn012NASi2537bsA9dBSa2";
         String API_GetProducts =
                 String.format("https://informatik-webbkurser.hotell.kau.se/WebAPI/v1/products?%s&limit=10&page=%d&apikey=%s",categoryFilter,page,Key);
